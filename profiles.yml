@@ -1,0 +1,10 @@
+# Perfil de conexion a MotherDuck.
+# El token NO se guarda aqui: se lee de la variable de entorno MOTHERDUCK_TOKEN.
+airbyte_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:my_db"
+      schema: dbt
+      threads: 4
