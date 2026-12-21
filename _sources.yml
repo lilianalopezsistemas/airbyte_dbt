@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: github
+    description: "Datos del repositorio octocat/Hello-World cargados por Airbyte (conexion GitHub -> MotherDuck, prefijo github_)."
+    database: my_db
+    schema: main
+    loaded_at_field: _airbyte_extracted_at
+    tables:
+      - name: github_issues
+        description: "Issues y pull requests del repositorio (11.103 filas)."
+        columns:
+          - name: id
+            description: "Identificador unico del issue en GitHub."
+            data_tests:
+              - unique
+              - not_null
+      - name: github_commits
+        description: "Commits del repositorio."
+        columns:
+          - name: sha
+            data_tests:
+              - unique
+              - not_null
+      - name: github_branches
+        description: "Ramas del repositorio."
+
+  - name: pokeapi
+    description: "Datos de PokeAPI cargados por Airbyte (conexion PokeAPI -> MotherDuck, prefijo pokeapi_)."
+    database: my_db
+    schema: main
+    loaded_at_field: _airbyte_extracted_at
+    tables:
+      - name: pokeapi_pokemon
+        description: "Un registro por Pokemon configurado en la fuente (pikachu)."
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null

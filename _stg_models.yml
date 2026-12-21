@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_github__issues
+    description: "Issues y pull requests limpios, 1 fila por issue."
+    columns:
+      - name: issue_id
+        data_tests: [unique, not_null]
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['open', 'closed']
+  - name: stg_github__commits
+    description: "Commits con autor, fecha y mensaje."
+    columns:
+      - name: commit_sha
+        data_tests: [unique, not_null]
+  - name: stg_github__branches
+    description: "Ramas del repositorio."
+    columns:
+      - name: rama
+        data_tests: [unique, not_null]
+  - name: stg_pokeapi__pokemon
+    description: "Pokemon cargado desde PokeAPI."
+    columns:
+      - name: pokemon_id
+        data_tests: [unique, not_null]

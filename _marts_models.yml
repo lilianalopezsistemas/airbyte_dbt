@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_issues
+    description: "Tabla de hechos del Star Schema: 1 fila por issue o pull request."
+    columns:
+      - name: issue_id
+        data_tests: [unique, not_null]
+      - name: usuario_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_usuario')
+                field: usuario_id
+      - name: tipo_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_tipo')
+                field: tipo_id
+      - name: fecha_creacion
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_fecha')
+                field: fecha
+  - name: dim_usuario
+    description: "Autores de issues y pull requests."
+    columns:
+      - name: usuario_id
+        data_tests: [unique, not_null]
+  - name: dim_repositorio
+    description: "Repositorios de GitHub."
+    columns:
+      - name: repositorio_id
+        data_tests: [unique, not_null]
+  - name: dim_tipo
+    description: "Issue o Pull request."
+    columns:
+      - name: tipo_id
+        data_tests: [unique, not_null]
+  - name: dim_fecha
+    description: "Calendario diario."
+    columns:
+      - name: fecha
+        data_tests: [unique, not_null]
+  - name: obt_issues
+    description: "Modelo OBT: issues desnormalizados para dashboards."
+    columns:
+      - name: issue_id
+        data_tests: [unique, not_null]

@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: int_issues__enriquecidos
+    description: "Issues con tipo, indicador de cierre y dias hasta el cierre."
+    columns:
+      - name: issue_id
+        data_tests: [unique, not_null]
